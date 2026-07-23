@@ -1,0 +1,340 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold project structure and static HTML shell": [
+      {
+        "executionId": "7e01d01c-b544-4a81-8b5d-a62b2b21197a",
+        "chatSessionId": "sess_ca2eeecc-f412-4323-a3a5-65a4b8a7539f",
+        "timestamp": 1784827557922
+      },
+      {
+        "executionId": "7e01d01c-b544-4a81-8b5d-a62b2b21197a",
+        "chatSessionId": "sess_ca2eeecc-f412-4323-a3a5-65a4b8a7539f",
+        "timestamp": 1784827778604
+      }
+    ],
+    "2.1 Write mobile-first base styles in `css/styles.css`": [
+      {
+        "executionId": "0aea75c8-4ced-4444-86a5-42b02cb2a280",
+        "chatSessionId": "sess_c8423ed4-681f-410a-9020-50c732a5b459",
+        "timestamp": 1784827839473
+      },
+      {
+        "executionId": "0aea75c8-4ced-4444-86a5-42b02cb2a280",
+        "chatSessionId": "sess_c8423ed4-681f-410a-9020-50c732a5b459",
+        "timestamp": 1784828107669
+      }
+    ],
+    "2.2 Add responsive desktop breakpoint (`@media (min-width: 769px)`)": [
+      {
+        "executionId": "0aea75c8-4ced-4444-86a5-42b02cb2a280",
+        "chatSessionId": "sess_c8423ed4-681f-410a-9020-50c732a5b459",
+        "timestamp": 1784827845086
+      },
+      {
+        "executionId": "0aea75c8-4ced-4444-86a5-42b02cb2a280",
+        "chatSessionId": "sess_c8423ed4-681f-410a-9020-50c732a5b459",
+        "timestamp": 1784828116914
+      }
+    ],
+    "2. Implement CSS layout and visual design": [
+      {
+        "executionId": "0aea75c8-4ced-4444-86a5-42b02cb2a280",
+        "chatSessionId": "sess_c8423ed4-681f-410a-9020-50c732a5b459",
+        "timestamp": 1784828116944
+      }
+    ],
+    "3. Implement `js/app.js` IIFE skeleton and constants": [
+      {
+        "executionId": "5aef9d52-c516-44ff-b2e8-a3acc5e55d91",
+        "chatSessionId": "sess_f7054cf0-3d13-4096-a911-5aaf18f57b15",
+        "timestamp": 1784828156844
+      },
+      {
+        "executionId": "5aef9d52-c516-44ff-b2e8-a3acc5e55d91",
+        "chatSessionId": "sess_f7054cf0-3d13-4096-a911-5aaf18f57b15",
+        "timestamp": 1784828452901
+      }
+    ],
+    "4.1 Implement `loadFromStorage()` in the Persistence section of `app.js`": [
+      {
+        "executionId": "34a43af5-ade9-4725-b365-200c0c7eff6b",
+        "chatSessionId": "sess_75450be2-01b1-4bf2-8a28-f101091782c3",
+        "timestamp": 1784828518251
+      },
+      {
+        "executionId": "34a43af5-ade9-4725-b365-200c0c7eff6b",
+        "chatSessionId": "sess_75450be2-01b1-4bf2-8a28-f101091782c3",
+        "timestamp": 1784828899975
+      }
+    ],
+    "4.2 Implement `writeStorage(txs)` in the Persistence section of `app.js`": [
+      {
+        "executionId": "34a43af5-ade9-4725-b365-200c0c7eff6b",
+        "chatSessionId": "sess_75450be2-01b1-4bf2-8a28-f101091782c3",
+        "timestamp": 1784828583620
+      },
+      {
+        "executionId": "34a43af5-ade9-4725-b365-200c0c7eff6b",
+        "chatSessionId": "sess_75450be2-01b1-4bf2-8a28-f101091782c3",
+        "timestamp": 1784828905975
+      }
+    ],
+    "4. Implement persistence layer": [
+      {
+        "executionId": "34a43af5-ade9-4725-b365-200c0c7eff6b",
+        "chatSessionId": "sess_75450be2-01b1-4bf2-8a28-f101091782c3",
+        "timestamp": 1784828906005
+      }
+    ],
+    "5.1 Implement `validateForm(data)` in the Validation section of `app.js`": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828944352
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828968375
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829088491
+      }
+    ],
+    "6.1 Implement `generateId()`, `createTransaction()`, and `deleteTransaction()` in the Transactions section of `app.js`": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828944403
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829108039
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829221287
+      }
+    ],
+    "6.2 Implement `computeBalance()` and `formatCurrency()` utility functions": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828944497
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828978648
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829096725
+      }
+    ],
+    "7. Checkpoint — Core logic verified": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828944533
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829249844
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829259251
+      }
+    ],
+    "8.1 Implement `renderList(transactions)` in the Rendering section of `app.js`": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828944564
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829309498
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829720764
+      }
+    ],
+    "8.4 Implement `renderBalance(transactions)` in the Rendering section of `app.js`": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828944603
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829312979
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829725196
+      }
+    ],
+    "8.5 Implement `renderChart(transactions)` in the Rendering section of `app.js`": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828944674
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829312923
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829732499
+      }
+    ],
+    "8.8 Implement `renderAll()` helper": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828944706
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829745128
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829804548
+      }
+    ],
+    "9.1 Implement `bindEvents()` in the Event Binding section of `app.js`": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828944732
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829825219
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829923561
+      }
+    ],
+    "9.2 Implement `init()` and wire `DOMContentLoaded` in the Init section of `app.js`": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828944771
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829935319
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784830030798
+      }
+    ],
+    "10. Checkpoint — Full integration verified": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828944811
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784830059945
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784830201471
+      }
+    ],
+    "11. Complete `tests/run-tests.html` browser test runner": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828944847
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784830207113
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784830550658
+      }
+    ],
+    "12. Final checkpoint — All tests pass": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784828944885
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784830555972
+      },
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784830630609
+      }
+    ],
+    "5. Implement validation logic": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829088539
+      }
+    ],
+    "6. Implement transaction operations and utility functions": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829221354
+      }
+    ],
+    "8. Implement rendering functions": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784829804607
+      }
+    ],
+    "9. Implement event binding and app initialisation": [
+      {
+        "executionId": "21b866c6-bcc2-46d2-85ae-0f7c7dbb7be4",
+        "chatSessionId": "sess_6a52750e-f3c8-4827-a482-e311ffad9990",
+        "timestamp": 1784830030886
+      }
+    ]
+  }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense &amp; Budget Visualizer — Test Runner</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 960px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        background: #f9fafb;
+        color: #111827;
+      }
+      h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+      p.subtitle { margin: 0 0 1.5rem; color: #6b7280; font-size: 0.95rem; }
+      #results { margin-top: 1.5rem; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e5e7eb; }
+      th { background: #f3f4f6; font-weight: 600; }
+      tr:last-child td { border-bottom: none; }
+      .pass { color: #16a34a; font-weight: 600; }
+      .fail { color: #dc2626; font-weight: 600; }
+      .error-detail { font-size: 0.82rem; color: #6b7280; white-space: pre-wrap; max-width: 400px; }
+      #summary {
+        margin-top: 1rem;
+        font-weight: 600;
+        font-size: 1rem;
+      }
+      #summary .pass-count { color: #16a34a; }
+      #summary .fail-count { color: #dc2626; }
+      #loading-msg { color: #6b7280; font-style: italic; }
+      .suite-tag {
+        display: inline-block;
+        background: #e5e7eb;
+        color: #374151;
+        border-radius: 4px;
+        padding: 1px 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Expense &amp; Budget Visualizer — Test Runner</h1>
+    <p class="subtitle">Open this file in a browser to run all unit and property-based tests without a build step.</p>
+
+    <div id="results">
+      <p id="loading-msg">Loading tests…</p>
+      <table id="results-table" hidden>
+        <thead>
+          <tr>
+            <th>Suite</th>
+            <th>Test</th>
+            <th>Status</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+      <p id="summary"></p>
+    </div>
+
+    <!-- 1. fast-check from CDN (v3) — exposes `fc` globally -->
+    <script src="https://cdn.jsdelivr.net/npm/fast-check@3/lib/bundle/fast-check.min.js"></script>
+
+    <!-- 2. Application source — exposes window.__app_test__ with pure functions -->
+    <script src="../js/app.js"></script>
+
+    <!-- 3. Test files — each registers results into window.__test_results__ or window.__storageTestResults -->
+    <script src="unit/validate.test.js"></script>
+    <script src="unit/balance.test.js"></script>
+    <script src="unit/transactions.test.js"></script>
+    <script src="unit/storage.test.js"></script>
+    <script src="unit/chart.test.js"></script>
+
+    <!-- 4. Test runner — collects and renders results -->
+    <script>
+      (function () {
+        'use strict';
+
+        function render() {
+          // ── Collect results from both registries ───────────────────────────
+
+          // window.__test_results__: [{suite, name, passed, detail}]
+          var appResults = (window.__test_results__ || []).map(function (r) {
+            return {
+              suite:  r.suite  || 'app',
+              name:   r.name   || '(unnamed)',
+              passed: r.passed === true,
+              detail: r.detail || '',
+            };
+          });
+
+          // window.__storageTestResults: [{name, pass, error}]
+          var storageResults = (window.__storageTestResults || []).map(function (r) {
+            return {
+              suite:  'storage',
+              name:   r.name  || '(unnamed)',
+              passed: r.pass  === true,
+              detail: r.error || '',
+            };
+          });
+
+          var allResults = appResults.concat(storageResults);
+
+          // ── Render rows ────────────────────────────────────────────────────
+
+          var tbody = document.getElementById('results-body');
+          tbody.innerHTML = '';
+
+          allResults.forEach(function (r) {
+            var tr = document.createElement('tr');
+
+            var tdSuite = document.createElement('td');
+            var tag = document.createElement('span');
+            tag.className = 'suite-tag';
+            tag.textContent = r.suite;
+            tdSuite.appendChild(tag);
+
+            var tdName = document.createElement('td');
+            tdName.textContent = r.name;
+
+            var tdStatus = document.createElement('td');
+            tdStatus.className = r.passed ? 'pass' : 'fail';
+            tdStatus.textContent = r.passed ? 'PASS' : 'FAIL';
+
+            var tdDetail = document.createElement('td');
+            if (r.detail) {
+              tdDetail.className = 'error-detail';
+              tdDetail.textContent = r.detail;
+            }
+
+            tr.appendChild(tdSuite);
+            tr.appendChild(tdName);
+            tr.appendChild(tdStatus);
+            tr.appendChild(tdDetail);
+            tbody.appendChild(tr);
+          });
+
+          // ── Summary ────────────────────────────────────────────────────────
+
+          var passed = allResults.filter(function (r) { return r.passed; }).length;
+          var failed = allResults.filter(function (r) { return !r.passed; }).length;
+          var total  = allResults.length;
+
+          var summary = document.getElementById('summary');
+          summary.innerHTML =
+            'Results: ' +
+            '<span class="pass-count">' + passed + ' passed</span>' +
+            ' / ' +
+            '<span class="fail-count">' + failed + ' failed</span>' +
+            ' / ' + total + ' total';
+
+          // ── Show table, hide spinner ───────────────────────────────────────
+
+          document.getElementById('loading-msg').hidden = true;
+          document.getElementById('results-table').hidden = false;
+        }
+
+        // Wait for DOMContentLoaded (already fired if scripts are in <body>)
+        // plus a short microtask gap to let all synchronous test scripts finish.
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function () {
+            setTimeout(render, 0);
+          });
+        } else {
+          setTimeout(render, 0);
+        }
+      })();
+    </script>
+  </body>
+</html>
