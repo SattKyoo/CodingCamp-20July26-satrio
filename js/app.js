@@ -51,7 +51,11 @@
 
   /** Remove all children from an element. */
   function clearEl(el) {
-    while (el.firstChild) el.removeChild(el.firstChild);
+    if (typeof el.replaceChildren === 'function') {
+      el.replaceChildren();
+    } else {
+      while (el.firstChild) el.removeChild(el.firstChild);
+    }
   }
 
   /**
@@ -103,8 +107,8 @@
       return [];
     }
 
+    parsed.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     if (parsed.length > MAX_TRANSACTIONS) {
-      parsed.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       parsed = parsed.slice(0, MAX_TRANSACTIONS);
       showBanner('info', `Only the most recent ${MAX_TRANSACTIONS.toLocaleString()} transactions were loaded.`);
     }
@@ -166,7 +170,7 @@
     };
 
     const ok = mutateWithRollback(
-      () => transactions.push(newTx),
+      () => transactions.unshift(newTx),
       () => showBanner('error', 'Could not save transaction. Please try again.')
     );
 
@@ -176,7 +180,7 @@
 
   function deleteTransaction(id) {
     const ok = mutateWithRollback(
-      () => { transactions = transactions.filter(tx => tx.id !== id); },
+      () => { transactions = transactions.filter(tx => String(tx.id) !== String(id)); },
       () => showBanner('error', 'Could not delete transaction. Please try again.')
     );
     if (ok) renderAll();
@@ -240,7 +244,7 @@
 
     const deleteBtn = el('button', 'delete-btn', '✕');
     deleteBtn.type  = 'button';
-    deleteBtn.dataset.id = tx.id;
+    deleteBtn.setAttribute('data-id', tx.id);
     deleteBtn.setAttribute('aria-label', `Delete ${tx.itemName}`);
 
     li.append(dot, info, deleteBtn);
@@ -264,9 +268,8 @@
       return;
     }
 
-    const sorted = [...txs].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    const frag   = document.createDocumentFragment();
-    sorted.forEach(tx => frag.appendChild(buildTxItem(tx, newId)));
+    const frag = document.createDocumentFragment();
+    txs.forEach(tx => frag.appendChild(buildTxItem(tx, newId)));
     ul.appendChild(frag);
   }
 
@@ -450,7 +453,8 @@
     DOM.txList?.addEventListener('click', e => {
       const btn = e.target.closest('.delete-btn[data-id]');
       if (!btn) return;
-      const tx = transactions.find(t => t.id === btn.dataset.id);
+      const txId = btn.getAttribute('data-id');
+      const tx = transactions.find(t => String(t.id) === txId);
       if (tx) openModal(tx.id, tx.itemName);
     });
 
@@ -459,6 +463,7 @@
       if (pendingDeleteId) deleteTransaction(pendingDeleteId);
       closeModal();
     });
+    DOM.modalCancel?.addEventListener('click', closeModal);
 
     // Welcome modal
     const closeWelcome = () => DOM.welcomeModal?.setAttribute('hidden', '');
@@ -486,7 +491,7 @@
     DOM.themeToggle?.addEventListener('click', () => {
       applyTheme(!document.documentElement.classList.contains('dark'));
     });
-    document.querySelector('.modal__backdrop')?.addEventListener('click', closeModal);
+    DOM.modal?.querySelector('.modal__backdrop')?.addEventListener('click', closeModal);
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && DOM.modal && !DOM.modal.hidden) closeModal();
     });
@@ -516,6 +521,7 @@
       modal:            document.getElementById('confirm-modal'),
       modalMessage:     document.getElementById('modal-message'),
       modalConfirm:     document.getElementById('modal-confirm'),
+      modalCancel:      document.getElementById('modal-cancel'),
       welcomeModal:     document.getElementById('welcome-modal'),
       welcomeClose:     document.getElementById('welcome-close'),
       themeToggle:      document.getElementById('theme-toggle'),
