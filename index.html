@@ -4,78 +4,204 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Expense &amp; Budget Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <header>
-      <h1>Expense &amp; Budget Visualizer</h1>
-      <div id="balance-display">$0.00</div>
-    </header>
 
-    <main>
-      <div id="loading-indicator" hidden>Loading…</div>
-      <div id="banner" role="alert" aria-live="polite" hidden></div>
+    <!-- ===== APP SHELL ===== -->
+    <div class="app-shell">
 
-      <section aria-labelledby="form-heading">
-        <h2 id="form-heading">Add Transaction</h2>
-        <form id="transaction-form" novalidate>
-          <div class="field-group">
-            <label for="item-name">Item Name</label>
-            <input
-              id="item-name"
-              type="text"
-              name="itemName"
-              maxlength="100"
-              autocomplete="off"
-              required
-            />
-            <span class="field-error" id="item-name-error" aria-live="polite"></span>
+      <!-- TOP NAV BAR -->
+      <header class="topbar">
+        <div class="topbar__inner">
+          <div class="topbar__brand">
+            <span class="topbar__icon" aria-hidden="true">💰</span>
+            <span class="topbar__title">BudgetViz</span>
           </div>
-          <div class="field-group">
-            <label for="amount">Amount</label>
-            <input
-              id="amount"
-              type="number"
-              name="amount"
-              min="0.01"
-              step="0.01"
-              required
-            />
-            <span class="field-error" id="amount-error" aria-live="polite"></span>
+          <div class="topbar__right">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+              <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+            </button>
+            <div class="topbar__name-badge">
+              <span>Satrio Waskito</span>
+            </div>
           </div>
-          <div class="field-group">
-            <label for="category">Category</label>
-            <select id="category" name="category" required>
-              <option value="" disabled selected>Select category</option>
-              <option value="Food">Food</option>
-              <option value="Transport">Transport</option>
-              <option value="Fun">Fun</option>
-            </select>
-            <span class="field-error" id="category-error" aria-live="polite"></span>
-          </div>
-          <button type="submit">Add Transaction</button>
-        </form>
-      </section>
-
-      <section aria-labelledby="list-heading">
-        <h2 id="list-heading">Transaction History</h2>
-        <ul id="transaction-list" role="list">
-          <li id="empty-placeholder">No transactions yet.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="chart-heading">
-        <h2 id="chart-heading">Spending by Category</h2>
-        <div id="chart-container">
-          <canvas
-            id="spending-chart"
-            aria-label="Pie chart of spending by category"
-            role="img"
-          ></canvas>
-          <p id="chart-placeholder" hidden>No data yet.</p>
         </div>
-      </section>
-    </main>
+      </header>
+
+      <!-- GLOBAL BANNER (errors / warnings) -->
+      <div id="banner" class="banner" role="alert" aria-live="polite" hidden></div>
+
+      <main class="main-content">
+
+        <!-- ===== HERO: TOTAL BALANCE ===== -->
+        <section class="balance-hero" aria-label="Total Balance">
+          <p class="balance-hero__label">Total Balance</p>
+          <div id="balance-display" class="balance-hero__amount">$0.00</div>
+          <p class="balance-hero__sub" id="balance-sub">No transactions yet</p>
+        </section>
+
+        <!-- ===== CONTENT GRID ===== -->
+        <div class="content-grid">
+
+          <!-- LEFT COLUMN -->
+          <div class="col-left">
+
+            <!-- ADD TRANSACTION CARD -->
+            <section class="card" aria-labelledby="form-heading">
+              <div class="card__header">
+                <h2 class="card__title" id="form-heading">
+                  <span aria-hidden="true">➕</span> Add Transaction
+                </h2>
+              </div>
+              <div class="card__body">
+                <form id="transaction-form" novalidate>
+
+                  <div class="field-group">
+                    <label class="field-label" for="item-name">Item Name</label>
+                    <input
+                      id="item-name"
+                      class="field-input"
+                      type="text"
+                      name="itemName"
+                      maxlength="100"
+                      autocomplete="off"
+                      placeholder="e.g. Coffee, Bus ticket…"
+                      required
+                    />
+                    <span class="field-error" id="item-name-error" aria-live="polite"></span>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="amount">Amount (IDR)</label>
+                    <div class="input-prefix-wrap">
+                      <span class="input-prefix" aria-hidden="true">Rp</span>
+                      <input
+                        id="amount"
+                        class="field-input field-input--prefixed"
+                        type="number"
+                        name="amount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="0.00"
+                        required
+                      />
+                    </div>
+                    <span class="field-error" id="amount-error" aria-live="polite"></span>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="category">Category</label>
+                    <div class="select-wrap">
+                      <select id="category" class="field-input field-select" name="category" required>
+                        <option value="" disabled selected>Select category…</option>
+                        <option value="Food">🍔 Food</option>
+                        <option value="Transport">🚌 Transport</option>
+                        <option value="Fun">🎉 Fun</option>
+                      </select>
+                      <span class="select-arrow" aria-hidden="true">▾</span>
+                    </div>
+                    <span class="field-error" id="category-error" aria-live="polite"></span>
+                  </div>
+
+                  <button type="submit" class="btn btn--primary btn--full" id="submit-btn">
+                    <span class="btn__icon" aria-hidden="true">+</span>
+                    Add Transaction
+                  </button>
+
+                </form>
+              </div>
+            </section>
+
+            <!-- TRANSACTION HISTORY CARD -->
+            <section class="card" aria-labelledby="list-heading">
+              <div class="card__header">
+                <h2 class="card__title" id="list-heading">
+                  <span aria-hidden="true">📋</span> Transactions
+                </h2>
+                <span class="card__badge" id="tx-count" aria-live="polite">0</span>
+              </div>
+              <div class="card__body card__body--flush">
+                <ul id="transaction-list" class="tx-list" role="list">
+                  <li id="empty-placeholder" class="tx-list__empty">
+                    <span class="tx-list__empty-icon" aria-hidden="true">🪙</span>
+                    <span>No transactions yet. Add one above!</span>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+          </div><!-- /col-left -->
+
+          <!-- RIGHT COLUMN -->
+          <div class="col-right">
+
+            <!-- SPENDING BY CATEGORY CARD -->
+            <section class="card card--sticky" aria-labelledby="chart-heading">
+              <div class="card__header">
+                <h2 class="card__title" id="chart-heading">
+                  <span aria-hidden="true">🥧</span> Spending by Category
+                </h2>
+              </div>
+              <div class="card__body">
+                <div id="chart-container" class="chart-container">
+                  <canvas
+                    id="spending-chart"
+                    aria-label="Pie chart of spending by category"
+                    role="img"
+                  ></canvas>
+                  <p id="chart-placeholder" class="chart-placeholder" hidden>
+                    <span aria-hidden="true">📊</span><br />
+                    Add transactions to see<br />your spending breakdown.
+                  </p>
+                </div>
+
+                <!-- Category Legend / Totals -->
+                <div id="category-totals" class="category-totals" aria-live="polite"></div>
+              </div>
+            </section>
+
+          </div><!-- /col-right -->
+
+        </div><!-- /content-grid -->
+
+      </main>
+    </div><!-- /app-shell -->
+
+    <!-- WELCOME MODAL -->
+    <div id="welcome-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div class="modal__backdrop"></div>
+      <div class="modal__box modal__box--welcome">
+        <p class="modal__icon" aria-hidden="true">👋</p>
+        <h3 class="modal__title" id="welcome-title">Selamat Datang di Expense &amp; Budget Visualizer</h3>
+        <div class="modal__body">
+          <p>Terima kasih telah mengunjungi <strong>Expense &amp; Budget Visualizer</strong>.</p>
+          <p>Aplikasi ini merupakan proyek web sederhana yang dirancang untuk membantu pengguna mencatat pengeluaran, mengelola anggaran, dan memvisualisasikan kondisi keuangan melalui dashboard yang mudah dipahami.</p>
+          <p>Seluruh fitur pada aplikasi ini dibuat untuk tujuan pembelajaran dan pengembangan portofolio. Masukan dan saran sangat saya hargai sebagai bahan untuk terus meningkatkan kualitas aplikasi ini.</p>
+          <p>Silakan jelajahi setiap fitur dan semoga pengalaman menggunakan aplikasi ini menyenangkan.</p>
+        </div>
+        <div class="modal__actions">
+          <button class="btn btn--primary btn--full" id="welcome-close">Mulai Jelajahi ✨</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div id="confirm-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal__backdrop"></div>
+      <div class="modal__box">
+        <p class="modal__icon" aria-hidden="true">🗑️</p>
+        <h3 class="modal__title" id="modal-title">Delete Transaction?</h3>
+        <p class="modal__message" id="modal-message">This action cannot be undone.</p>
+        <div class="modal__actions">
+          <button class="btn btn--ghost" id="modal-cancel">Cancel</button>
+          <button class="btn btn--danger" id="modal-confirm">Delete</button>
+        </div>
+      </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/app.js"></script>
