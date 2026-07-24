@@ -72,6 +72,13 @@
   --trans-fast:   150ms ease;
   --trans-normal: 200ms ease;
   --trans-slow:   300ms ease;
+
+  /* Component-level tokens */
+  --color-card-header: #fafafa;
+  --badge-bg:          #0f172a;
+  --badge-color:       #ffffff;
+  --badge-fill:        #ffffff;
+  --badge-hover-color: #0f172a;
 }
 
 
@@ -95,6 +102,7 @@ body {
   background-color: var(--color-bg);
   min-height:       100vh;
   -webkit-font-smoothing: antialiased;
+  transition:       background-color var(--trans-slow), color var(--trans-slow);
 }
 
 /* ==========================================================================
@@ -118,6 +126,7 @@ body {
   position:    sticky;
   top:         0;
   z-index:     100;
+  transition:  background var(--trans-slow), border-color var(--trans-slow);
 }
 
 .topbar__inner {
@@ -150,8 +159,8 @@ body {
   display:        inline-flex;
   align-items:    center;
   padding:        var(--sp-1) var(--sp-4);
-  background:     #0f172a;
-  color:          #ffffff;
+  background:     var(--badge-bg);
+  color:          var(--badge-color);
   border-radius:  var(--radius-full);
   font-size:      var(--text-sm);
   font-weight:    600;
@@ -159,7 +168,7 @@ body {
   cursor:         default;
   position:       relative;
   overflow:       hidden;
-  transition:     color var(--trans-slow);
+  transition:     color var(--trans-slow), background var(--trans-normal);
 }
 
 /* Sliding white fill behind the text */
@@ -335,7 +344,8 @@ body {
   justify-content: space-between;
   padding:         var(--sp-4) var(--sp-5);
   border-bottom:   1px solid var(--color-border);
-  background:      #fafafa;
+  background:      var(--color-card-header);
+  transition:      background var(--trans-normal), border-color var(--trans-normal);
 }
 
 .card__title {
@@ -972,17 +982,22 @@ html.dark {
   --shadow-md:  0 4px 6px rgba(0,0,0,.4), 0 2px 4px rgba(0,0,0,.3);
   --shadow-lg:  0 10px 15px rgba(0,0,0,.5), 0 4px 6px rgba(0,0,0,.4);
   --shadow-hero:0 20px 40px rgba(55,48,163,.5);
+
+  /* Component-level tokens — dark overrides */
+  --color-card-header: #162032;
+  --badge-bg:          #f1f5f9;
+  --badge-color:       #0f172a;
+  --badge-fill:        #0f172a;
+  --badge-hover-color: #f1f5f9;
 }
 
 /* Card header background in dark */
-html.dark .card__header   { background: #162032; }
 html.dark .tx-list li:hover:not(#empty-placeholder) { background: #1a2744; }
 html.dark .tx-category    { background: #1e293b; }
 
-/* Name badge in dark: inverted (white bg, dark text by default) */
-html.dark .topbar__name-badge             { background: #f1f5f9; color: #0f172a; }
-html.dark .topbar__name-badge::before     { background: #0f172a; }
-html.dark .topbar__name-badge:hover span  { color: #f1f5f9; }
+/* Name badge — uses CSS variables, no extra overrides needed */
+html.dark .topbar__name-badge::before     { background: var(--badge-fill); }
+html.dark .topbar__name-badge:hover span  { color: var(--badge-hover-color); }
 
 /* Inputs in dark */
 html.dark .field-input {

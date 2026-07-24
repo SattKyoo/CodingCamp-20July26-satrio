@@ -469,17 +469,19 @@
     // Theme toggle
     const applyTheme = (dark) => {
       document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
       if (DOM.themeToggle) {
         DOM.themeToggle.querySelector('.theme-toggle__icon').textContent = dark ? '☀️' : '🌙';
         DOM.themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        DOM.themeToggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
       }
       localStorage.setItem('theme', dark ? 'dark' : 'light');
     };
 
-    // Restore saved preference or system default
+    // Restore saved preference, fall back to system default, then dark
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    applyTheme(savedTheme ? savedTheme === 'dark' : true);
+    applyTheme(savedTheme !== null ? savedTheme === 'dark' : prefersDark ?? true);
 
     DOM.themeToggle?.addEventListener('click', () => {
       applyTheme(!document.documentElement.classList.contains('dark'));
@@ -516,6 +518,7 @@
       modalConfirm:     document.getElementById('modal-confirm'),
       welcomeModal:     document.getElementById('welcome-modal'),
       welcomeClose:     document.getElementById('welcome-close'),
+      themeToggle:      document.getElementById('theme-toggle'),
     };
 
     transactions = loadFromStorage();
