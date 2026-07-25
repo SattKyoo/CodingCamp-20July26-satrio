@@ -421,7 +421,7 @@
       e.preventDefault();
 
       const itemName = DOM.itemName.value;
-      const amount   = parseFloat(DOM.amount.value);
+      const amount   = parseFloat(DOM.amount.value.replace(/\./g, '').replace(/,/g, '.'));
       const category = DOM.category.value;
 
       clearFieldError(DOM.itemName, DOM.itemNameError);
@@ -446,7 +446,15 @@
 
     // Live clear-error on input/change
     DOM.itemName?.addEventListener('input',  () => clearFieldError(DOM.itemName, DOM.itemNameError));
-    DOM.amount?.addEventListener('input',    () => clearFieldError(DOM.amount,   DOM.amountError));
+    DOM.amount?.addEventListener('input', function() {
+      let val = this.value.replace(/\D/g, '');
+      if (val !== '') {
+        this.value = parseInt(val, 10).toLocaleString('id-ID');
+      } else {
+        this.value = '';
+      }
+      clearFieldError(DOM.amount, DOM.amountError);
+    });
     DOM.category?.addEventListener('change', () => clearFieldError(DOM.category, DOM.categoryError));
 
     // Delegated delete
